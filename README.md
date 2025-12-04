@@ -173,7 +173,7 @@ O sistema está configurado para usar brokers MQTT públicos:
 
 **Tópico:** `concrete/humidity/sensor001`
 
-> **Nota:** O simulador usa MQTT na porta 1883, enquanto o dashboard usa WebSocket (wss://) em portas diferentes. Isso é normal - navegadores precisam de WebSocket para se conectar a brokers MQTT.
+> **Nota:** O simulador usa MQTT na porta 1883, enquanto o dashboard usa WebSocket (wss://) em portas diferentes. Navegadores usam WebSocket para se conectar a brokers MQTT.
 
 ## 🎯 Funcionalidades do Dashboard
 
