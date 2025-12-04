@@ -74,11 +74,11 @@ def on_connect(client, userdata, flags, rc, properties=None):
 
 def on_publish(client, userdata, mid, properties=None, reason_code=None):
     """Callback quando publica uma mensagem (compatível com API v1 e v2)"""
-    pass  # Não precisa fazer nada
+    pass 
 
 def on_disconnect(client, userdata, rc=None, properties=None):
     """Callback quando desconecta (compatível com API v1 e v2)"""
-    # Aceita tanto a assinatura antiga quanto nova
+ 
     disconnect_code = rc if rc is not None else (properties.reasonCode if properties else 0)
     if disconnect_code != 0:
         print("[MQTT] ⚠ Desconexão inesperada.")
@@ -146,9 +146,9 @@ def send_sensor_data(client):
         
         result = client.publish(MQTT_TOPIC, json_data, qos=0)
         
-        # Verifica o resultado (API v5 retorna diferente)
+
         if hasattr(result, 'rc'):
-            # API antiga
+        
             if result.rc == mqtt.MQTT_ERR_SUCCESS:
                 timestamp = datetime.now().strftime("%H:%M:%S")
                 print(f"[{timestamp}] ✓ Umidade: {humidity}% | Broker: {broker_info} | Tópico: {MQTT_TOPIC}")
@@ -158,7 +158,7 @@ def send_sensor_data(client):
                 print(f"[ERRO] Falha ao publicar. Código: {result.rc}")
                 return False
         else:
-            # API nova - result é um objeto diferente
+ 
             timestamp = datetime.now().strftime("%H:%M:%S")
             print(f"[{timestamp}] ✓ Umidade: {humidity}% | Broker: {broker_info} | Tópico: {MQTT_TOPIC}")
             print(f"    📤 JSON enviado: {json_data}")
@@ -181,7 +181,7 @@ def connect_to_broker():
             
             # Cria o cliente MQTT (tenta usar API mais recente se disponível)
             try:
-                # Tenta usar a API mais recente (v2) se disponível
+             
                 if hasattr(mqtt, 'CallbackAPIVersion'):
                     client = mqtt.Client(
                         client_id=MQTT_CLIENT_ID,
@@ -189,13 +189,13 @@ def connect_to_broker():
                         clean_session=True
                     )
                 else:
-                    # Fallback para API antiga (v1)
+              
                     client = mqtt.Client(client_id=MQTT_CLIENT_ID, clean_session=True)
             except (AttributeError, TypeError):
-                # Fallback para API antiga se houver qualquer erro
+              
                 client = mqtt.Client(client_id=MQTT_CLIENT_ID, clean_session=True)
             
-            # Configura os callbacks (compatível com ambas APIs)
+            # Configura os callbacks 
             client.on_connect = on_connect
             client.on_publish = on_publish
             client.on_disconnect = on_disconnect
