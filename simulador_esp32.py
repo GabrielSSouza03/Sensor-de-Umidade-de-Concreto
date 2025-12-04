@@ -179,7 +179,7 @@ def connect_to_broker():
         try:
             print(f"[MQTT] Tentando conectar a {broker_host}:{broker_port}...")
             
-            # Cria o cliente MQTT (tenta usar API mais recente se disponível)
+            # Cria o cliente MQTT 
             try:
              
                 if hasattr(mqtt, 'CallbackAPIVersion'):
